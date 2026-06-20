@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
+        <title>L2C Lunar Lander — PoC</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div id="app">
+            <header id="topbar">
+                <div class="brand">
+                    <span class="dot"></span> Lunar Lander Game
+                    <span class="tag"> (proof of concept) </span>
+                </div>
+                <div id="conn" class="conn offline">connecting…</div>
+            </header>
+
+            <main id="stage">
+                <!-- Game viewport -->
+                <section id="viewport">
+                    <canvas id="game" width="1000" height="700"></canvas>
+
+                    <!-- Status banner (landed / crashed) -->
+                    <div id="banner" class="banner hidden"></div>
+
+                    <!-- RESERVED: coaching overlay region. Wired to the inert `coach`
+             channel today; the L2C scaffolding text/cues render here after
+             Wei approves the proposal. -->
+                    <!--<aside id="coach-overlay" class="coach-overlay" aria-label="Coaching panel (reserved)">
+          <div class="coach-head">
+            <span class="coach-icon">◎</span> AI Coach
+            <span class="coach-state" id="coach-state">reserved</span>
+          </div>
+          <div class="coach-body" id="coach-body">
+            <p class="coach-placeholder">
+              Coaching guidance will appear here once the L2C policy is enabled.
+            </p>
+            <div class="coach-blend">
+              assist&nbsp;<code>α</code>
+              <div class="blend-bar"><div class="blend-fill" id="blend-fill"></div></div>
+              <span id="blend-val">0.00</span>
+            </div>
+          </div>
+        </aside>-->
+                </section>
+
+                <!-- HUD + controls -->
+                <section id="sidebar">
+                    <div class="hud-card">
+                        <h2>Telemetry</h2>
+                        <div class="readout">
+                            <span class="lbl"
+                                >horizontal&nbsp;v<sub>x</sub></span
+                            >
+                            <span class="val" id="hud-vx">0.0</span>
+                        </div>
+                        <div class="readout">
+                            <span class="lbl">vertical&nbsp;v<sub>y</sub></span>
+                            <span class="val" id="hud-vy">0.0</span>
+                        </div>
+                        <div class="readout">
+                            <span class="lbl">altitude</span>
+                            <span class="val" id="hud-alt">0</span>
+                        </div>
+                        <div class="readout">
+                            <span class="lbl">wind</span>
+                            <span class="val" id="hud-wind">
+                                <span class="wind-arrow" id="wind-arrow"
+                                    >·</span
+                                >
+                                <span id="wind-mag">0.0</span>
+                            </span>
+                        </div>
+                        <div class="gauge">
+                            <span class="lbl">fuel</span>
+                            <div class="gauge-track">
+                                <div class="gauge-fill" id="hud-fuel"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hud-card tally">
+                        <h2>Attempts</h2>
+                        <div class="tally-row">
+                            <span class="ok" id="tally-landed">0</span> landed
+                            <span class="bad" id="tally-crashed">0</span>
+                            crashed
+                        </div>
+                        <div class="impact" id="impact"></div>
+                    </div>
+
+                    <div class="hud-card">
+                        <h2>Course</h2>
+                        <div class="course-btns">
+                            <button class="course" data-terrain="classic">
+                                Classic
+                            </button>
+                            <button class="course" data-terrain="twin">
+                                Twin pads
+                            </button>
+                            <button class="course" data-terrain="ridge">
+                                Ridge
+                            </button>
+                        </div>
+                        <button id="reset" class="reset-btn">
+                            ↺ New attempt
+                        </button>
+                        <p class="hint">
+                            Keyboard: ← → lateral · ↑ / Space main thrust
+                        </p>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Virtual joystick (touch + mouse) -->
+            <div id="joystick" class="joystick">
+                <div id="joy-knob" class="joy-knob"></div>
+                <span class="joy-hint">thrust</span>
+            </div>
+        </div>
+
+        <script type="module" src="src/main.js"></script>
+    </body>
+</html>

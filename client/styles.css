@@ -1,0 +1,417 @@
+:root {
+    --bg: #070b14;
+    --panel: #0e1525;
+    --panel-2: #131c30;
+    --ink: #e8eefc;
+    --muted: #8a97b4;
+    --accent: #5cc8ff;
+    --ok: #4ade80;
+    --bad: #ff6b6b;
+    --warn: #ffd166;
+    --line: #1e2a42;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ---- top bar ---- */
+#topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #0b1322, #070b14);
+}
+.brand {
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.brand .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+.brand .tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+.conn {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+}
+.conn.online {
+    color: var(--ok);
+    border-color: #1c3a2a;
+    background: #0c1a12;
+}
+.conn.offline {
+    color: var(--warn);
+    border-color: #3a3320;
+    background: #1a160c;
+}
+
+/* ---- main layout ---- */
+#stage {
+    flex: 1;
+    display: flex;
+    gap: 14px;
+    padding: 14px;
+    min-height: 0;
+}
+#viewport {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 120% at 50% 0%, #0c1626 0%, #060a12 70%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+#game {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: auto;
+    display: block;
+}
+
+/* ---- status banner ---- */
+.banner {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    border: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+}
+.banner.hidden {
+    display: none;
+}
+.banner.ok {
+    color: var(--ok);
+    background: rgba(12, 26, 18, 0.8);
+    border-color: #1c3a2a;
+}
+.banner.bad {
+    color: var(--bad);
+    background: rgba(26, 12, 12, 0.8);
+    border-color: #3a1c1c;
+}
+
+/* ---- reserved coaching overlay ---- */
+.coach-overlay {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    width: min(320px, 42%);
+    background: rgba(14, 21, 37, 0.82);
+    border: 1px dashed #2c3c5e;
+    border-radius: 10px;
+    padding: 12px;
+    backdrop-filter: blur(8px);
+}
+.coach-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 650;
+    font-size: 13px;
+    color: var(--accent);
+}
+.coach-icon {
+    font-size: 14px;
+}
+.coach-state {
+    margin-left: auto;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+}
+.coach-body {
+    margin-top: 8px;
+}
+.coach-placeholder {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+.coach-blend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+.coach-blend code {
+    color: var(--accent);
+}
+.blend-bar {
+    flex: 1;
+    height: 6px;
+    background: #0a1322;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.blend-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #7b5cff);
+}
+
+/* ---- sidebar ---- */
+#sidebar {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.hud-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+}
+.hud-card h2 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    font-weight: 650;
+}
+.readout {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-variant-numeric: tabular-nums;
+}
+.readout .lbl {
+    font-size: 13px;
+    color: var(--muted);
+}
+.readout .val {
+    font-size: 18px;
+    font-weight: 650;
+}
+.readout .val.safe {
+    color: var(--ok);
+}
+.readout .val.danger {
+    color: var(--bad);
+}
+
+.wind-arrow {
+    display: inline-block;
+    min-width: 1ch;
+    font-weight: 800;
+}
+.wind-arrow.calm {
+    color: var(--muted);
+}
+.wind-arrow.safe {
+    color: var(--warn);
+}
+.wind-arrow.danger {
+    color: var(--bad);
+}
+#hud-wind {
+    font-size: 16px;
+}
+
+.gauge {
+    margin-top: 8px;
+}
+.gauge .lbl {
+    font-size: 12px;
+    color: var(--muted);
+}
+.gauge-track {
+    height: 10px;
+    margin-top: 5px;
+    background: #0a1322;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.gauge-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--ok), var(--warn));
+    transition: width 0.08s linear;
+}
+
+.tally-row {
+    font-size: 14px;
+    color: var(--muted);
+}
+.tally-row .ok {
+    color: var(--ok);
+    font-size: 20px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+.tally-row .bad {
+    color: var(--bad);
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 4px 0 12px;
+}
+.impact {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 16px;
+}
+
+.course-btns {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+.course {
+    flex: 1;
+    padding: 7px 4px;
+    font-size: 11.5px;
+    cursor: pointer;
+    background: var(--panel-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.course.active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+.reset-btn {
+    width: 100%;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 14px;
+    background: var(--accent);
+    color: #04121d;
+    border: none;
+    border-radius: 8px;
+}
+.reset-btn:active {
+    transform: translateY(1px);
+}
+.hint {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* ---- virtual joystick ---- */
+.joystick {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #16213a, #0b1320);
+    border: 1px solid var(--line);
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+.joy-knob {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ff7777, #ff1d1d);
+    box-shadow: 0 0 18px #ff6565;
+    pointer-events: none;
+    transition: transform 0.02s linear;
+}
+.joy-hint {
+    position: absolute;
+    bottom: 8px;
+    font-size: 10px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+/* show joystick on touch / small screens */
+@media (pointer: coarse), (max-width: 820px) {
+    .joystick {
+        display: flex;
+    }
+}
+
+@media (max-width: 820px) {
+    #stage {
+        flex-direction: column;
+    }
+    #sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .hud-card {
+        flex: 1;
+        min-width: 150px;
+    }
+    .coach-overlay {
+        width: min(280px, 70%);
+    }
+}
